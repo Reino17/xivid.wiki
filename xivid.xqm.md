@@ -330,27 +330,27 @@ $ ffmpeg -i $v_url -c copy <bestandsnaam>.mp4
 ## Andere voorbeelden / functies
 ### Exporteer alle video-urls
 ```
-C:\>xidel --xquery "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return x'{$key}:=''{$fmts[id=$key]/url}'''"
+C:\>xidel -e "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return x'{$key}:=''{$fmts[id=$key]/url}'''"
 hls-0:='https://cdn-rtlvod-h7.akamaized.net/[...]/manifest(format=m3u8-aapl,encryption=cbc,Filter=Quality).m3u8'
 [...]
 hls-6:='https://cdn-rtlvod-h7.akamaized.net/[...]/QualityLevels(4008000)/Manifest(video,format=m3u8-aapl,filter=Quality,encryption=cbc)'
 
-C:\>xidel --xquery "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]"
+C:\>xidel -e "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]"
 hls-0 := https://cdn-rtlvod-h7.akamaized.net/[...]/manifest(format=m3u8-aapl,encryption=cbc,Filter=Quality).m3u8
 [...]
 hls-6 := https://cdn-rtlvod-h7.akamaized.net/[...]/QualityLevels(4008000)/Manifest(video,format=m3u8-aapl,filter=Quality,encryption=cbc)
 
-C:\>xidel --xquery "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]" --output-format=cmd
+C:\>xidel -e "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]" --output-format=cmd
 SET hls-0=https://cdn-rtlvod-h7.akamaized.net/[...]/manifest^(format^=m3u8-aapl^,encryption^=cbc^,Filter^=Quality^).m3u8
 [...]
 SET hls-6=https://cdn-rtlvod-h7.akamaized.net/[...]/QualityLevels^(4008000^)/Manifest^(video^,format^=m3u8-aapl^,filter^=Quality^,encryption^=cbc^)
 
 C:\>FOR /F "delims=" %A IN ('
-  xidel --xquery "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]" --output-format^=cmd
+  xidel -e "let $fmts:=xivid:rtl('%url%')/(formats)() for $key in $fmts/id return eval(x'{$key}:=''{$fmts[id=$key]/url}''')[0]" --output-format^=cmd
 ') DO @%A
 
 C:\>FOR /F "delims=" %A IN ('
-  xidel --xquery ^"
+  xidel -e ^"
     let $fmts:^=xivid:rtl^('%url%'^)/^(formats^)^(^)
     for $key in $fmts/id
     return
@@ -364,28 +364,28 @@ https://cdn-rtlvod-h7.akamaized.net/[...]/QualityLevels(4008000)/Manifest(video,
 ```
 In Bash is een verbindingsstreepje (`-`) in de naam van een variabele niet toegestaan. Die moet dus vervangen worden.
 ```
-$ xidel --xquery 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}"""'
+$ xidel -e 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}"""'
 hls_0:="https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b-9bc4-4255626c89eb.ism/manifest(format=m3u8-aapl,encryption=cbc,Filter=Quality).m3u8"
 [...]
 hls_6:="https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b-9bc4-4255626c89eb.ism/QualityLevels(4008000)/Manifest(video,format=m3u8-aapl,filter=Quality,encryption=cbc)"
 
-$ xidel --xquery 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]'
+$ xidel -e 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]'
 hls_0 := https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b
 -9bc4-4255626c89eb.ism/manifest(format=m3u8-aapl,encryption=cbc,Filter=Quality).m3u8
 [...]
 hls_6 := https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b-9bc4-4255626c89eb.ism/QualityLevels(4008000)/Manifest(video,format=m3u8-aapl,filter=Quality,encryption=cbc)
 
-$ xidel --xquery 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]' --output-format=bash
+$ xidel -e 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]' --output-format=bash
 hls_0='https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b-9bc4-4255626c89eb.ism/manifest(format=m3u8-aapl,encryption=cbc,Filter=Quality).m3u8'
 [...]
 hls_6='https://cdn-rtlvod-h7.akamaized.net/ccdd5ea2-6fa6-4b50-ad8a-b7097c47d0d4/703733a3-0b3a-381b-9bc4-4255626c89eb.ism/QualityLevels(4008000)/Manifest(video,format=m3u8-aapl,filter=Quality,encryption=cbc)'
 
 $ eval "$(
-  xidel --xquery 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]' --output-format=bash
+  xidel -e 'let $fmts:=xivid:rtl("'$url'")/(formats)() for $key in $fmts/id return eval(x"{replace($key,"-","_")}:=""{$fmts[id=$key]/url}""")[0]' --output-format=bash
 )"
 
 $ eval "$(
-  xidel --xquery '
+  xidel -e '
     let $fmts:=xivid:rtl("'$url'")/(formats)()
     for $key in $fmts/id
     return
